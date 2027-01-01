@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -118,7 +120,7 @@ def test_sleepyland_folder(tmp_path, night):
         np.save(d / f"{night.path.stem}_PRED.npy", p)
     found = sc.sleepyland(tmp_path, night)
     assert [s.name for s in found] == ["U-Sleep", "DeepResNet"]
-    assert "/_all/" in found[0].source
+    assert Path(found[0].source).parts[-3] == "_all"
     with pytest.raises(ValueError, match="No SLEEPYLAND"):
         sc.sleepyland(tmp_path / "site" / "none", night)
 
