@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
+      - run: brew install libomp  # LightGBM, which runs YASA's classifier, needs OpenMP on macOS
+        if: runner.os == 'macOS'
       - run: pip install -e ".[dev]" playwright
       - run: python -m playwright install chromium
         if: runner.os == 'Linux'

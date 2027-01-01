@@ -39,6 +39,8 @@ Python 3.10 or later.
 pip install git+https://github.com/Sophie-S-Z/sleep-copilot
 ```
 
+On a Mac, YASA's classifier (LightGBM) also needs OpenMP. Install it once with [Homebrew](https://brew.sh): `brew install libomp`.
+
 ## Use
 
 Review a night with YASA only:
