@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sleep-copilot</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="title">
+    <h1 id="file">sleep-copilot</h1>
+    <p class="meta" id="meta"></p>
+  </div>
+  <div class="actions">
+    <div class="progress" id="progress" aria-live="polite"></div>
+    <button class="quiet" id="help-open" aria-haspopup="dialog" title="Keyboard shortcuts (?)">Shortcuts</button>
+    <button class="primary" id="export">Export</button>
+  </div>
+</header>
+
+<section class="overview" aria-label="Whole night">
+  <canvas id="night" tabindex="0" aria-label="Hypnogram of the whole night. Click to go to an epoch."></canvas>
+</section>
+
+<main class="layout">
+  <section class="viewer" aria-label="Signals">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Amplitude">
+        <button class="quiet" id="gain-down" title="Smaller (−)">−</button>
+        <span id="gain"></span>
+        <button class="quiet" id="gain-up" title="Larger (+)">+</button>
+      </div>
+      <label class="check"><input type="checkbox" id="context" checked> Neighbour epochs</label>
+    </div>
+    <div class="plot"><canvas id="traces"></canvas></div>
+  </section>
+
+  <aside class="panel" aria-label="Epoch">
+    <header class="epoch-head">
+      <div>
+        <h2 id="epoch-title"></h2>
+        <p class="meta" id="epoch-time"></p>
+      </div>
+      <div class="nav">
+        <button class="quiet" id="prev-flag" title="Previous flagged epoch (K)">↑</button>
+        <button class="quiet" id="next-flag" title="Next flagged epoch (J)">↓</button>
+      </div>
+    </header>
+    <p class="reason" id="reason"></p>
+    <ul class="opinions" id="opinions"></ul>
+
+    <div class="choose">
+      <div class="stages" id="stages" role="radiogroup" aria-label="Stage for this epoch"></div>
+      <p class="keys"><kbd>W</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>R</kbd> score · <kbd>Enter</kbd> accept</p>
+      <button class="primary wide" id="accept"></button>
+      <button class="plain" id="clear" hidden>Clear my stage</button>
+    </div>
+
+    <section class="sign" id="sign" hidden>
+      <h3>Sign off</h3>
+      <p class="meta" id="sign-note"></p>
+      <form id="sign-form">
+        <input id="reviewer" autocomplete="name" placeholder="Reviewer name or initials" aria-label="Reviewer">
+        <button class="quiet" type="submit">Sign off</button>
+      </form>
+    </section>
+
+    <section class="done" id="done" hidden>
+      <p id="done-text"></p>
+      <ul id="files"></ul>
+    </section>
+    <p class="error" id="error" role="alert" hidden></p>
+  </aside>
+</main>
+
+<dialog id="help">
+  <h2>Shortcuts</h2>
+  <dl>
+    <dt><kbd>W</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>R</kbd></dt><dd>Score the epoch and go to the next open one</dd>
+    <dt><kbd>Enter</kbd></dt><dd>Accept the consensus and go on</dd>
+    <dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next or previous flagged epoch</dd>
+    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next epoch</dd>
+    <dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Amplitude</dd>
+    <dt><kbd>Backspace</kbd></dt><dd>Clear your stage for this epoch</dd>
+  </dl>
+  <form method="dialog"><button class="quiet">Close</button></form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
